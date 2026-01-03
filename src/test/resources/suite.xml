@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<suite name="Dailyfinance Automaton">
+
+    <test name="User Registration">
+        <classes>
+            <class name="testrunner.SignupTestRunner">
+            </class>
+        </classes>
+    </test>
+    <test name="Admin Login">
+
+        <classes>
+            <class name="testrunner.LoginTestRunner">
+
+            </class>
+
+        </classes>
+
+    </test>
+
+    <test name="Reset Password">
+
+        <classes>
+            <class name="testrunner.ResetPasswordTestRunner">
+
+            </class>
+
+        </classes>
+
+    </test>
+
+</suite>
