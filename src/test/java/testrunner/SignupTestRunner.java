@@ -25,22 +25,20 @@ public class SignupTestRunner extends Setup {
         signupPage.doSignup(firstname,lastname,email,password,phoneNumber,address);
 
 
-//        // Assert success message
-//        String actualMessage = signupPage.getSuccessMessage();
-//        String expectedUser = fullname; // "Chadwick Browning" in your screenshot
-//
-//        Assert.assertTrue(
-//                actualMessage.contains("registered successfully"),
-//                "Success message not displayed!"
-//        );
-//
-//        Assert.assertTrue(
-//                actualMessage.contains(expectedUser),
-//                "User name not found in success message!"
-//        );
-//
-//        System.out.println("✔ Registration successful: " + actualMessage);
+
+        // ✅ ASSERT SUCCESS MESSAGE
+        String actualMessage = signupPage.getSuccessMessage();
+
+        Assert.assertTrue(
+                actualMessage.contains("registered successfully"),
+                "❌ User registration failed"
+        );
+
+        System.out.println("✔ Registration Successful for: " + fullname);
+        System.out.println("✔ Toast Message: " + actualMessage);
     }
+
     }
+
 
 

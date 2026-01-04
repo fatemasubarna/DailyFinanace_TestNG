@@ -1,40 +1,45 @@
 package pages;
 
+import config.Setup;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.List;
 
-public class SignupPage {
+public class SignupPage extends Setup {
     @FindBy(partialLinkText = "Register")
     public WebElement linkRegister;
-    @FindBy(id="firstName")
+    @FindBy(id = "firstName")
     WebElement txtFirstName;
-    @FindBy(id="lastName")
+    @FindBy(id = "lastName")
     WebElement txtLastname;
-   @FindBy(id="email")
+    @FindBy(id = "email")
     WebElement txtEmail;
-    @FindBy(id="password")
+    @FindBy(id = "password")
     WebElement txtPassword;
-    @FindBy(id="phoneNumber")
+    @FindBy(id = "phoneNumber")
     WebElement txtPhoneNumber;
-    @FindBy(id="address")
+    @FindBy(id = "address")
     WebElement txtAdddress;
-    @FindBy(css="[type=radio]")
+    @FindBy(css = "[type=radio]")
     List<WebElement> rbGender;
-    @FindBy(css="[type=checkbox]")
+    @FindBy(css = "[type=checkbox]")
     WebElement chkTerms;
-    @FindBy(id="register")
+    @FindBy(id = "register")
     WebElement btnRegister;
-//    @FindBy(css = "class=\"Toastify__progress-bar--wrp\"")
-//    WebElement successfullMessage;
+    @FindBy(id = "notifyme")
+    WebElement successfullMessage;
 
-    public SignupPage(WebDriver driver){
+    public SignupPage(WebDriver driver) {
         PageFactory.initElements(driver, this);
     }
-    public void doSignup(String firstname, String lastname, String email, String password, String phoneNumber, String address ){
+
+    public void doSignup(String firstname, String lastname, String email, String password, String phoneNumber, String address) {
         txtFirstName.sendKeys(firstname);
         txtLastname.sendKeys(lastname);
         txtEmail.sendKeys(email);
@@ -44,9 +49,15 @@ public class SignupPage {
         rbGender.get(0).click();
         chkTerms.click();
         btnRegister.click();
+        
+        
+        
     }
 
-//    public String getSuccessMessage() {
-//        return successfullMessage.getText();
-//    }
+    // ✅ WAIT + GET MESSAGE
+    public String getSuccessMessage() {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.until(ExpectedConditions.visibilityOf(successfullMessage));
+        return successfullMessage.getText();
+    }
 }
