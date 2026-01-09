@@ -23,6 +23,7 @@ public class LoginPage {
         btnSubmit.click();
 
             }
-
+    public void doUserLogin(String registeredEmail, String registerPassword) {
+    }
 }
 

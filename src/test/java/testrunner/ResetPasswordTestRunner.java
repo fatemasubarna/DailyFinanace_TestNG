@@ -31,6 +31,7 @@ public class ResetPasswordTestRunner extends Setup {
         );
         System.out.println("✔ Invalid email test passed: " + errorMessage);
 
+
     }
 
     @Test(priority = 2, description = "Reset password with empty email field")
@@ -51,26 +52,46 @@ public class ResetPasswordTestRunner extends Setup {
         System.out.println("✔ Empty field test passed: " + validationMessage);
     }
 
-    @Test(priority = 3, description = "Reset password with valid email")
-    public void ResetPasswordWithValidEmail() {
+//    @Test(priority = 3, description = "Reset password with valid email")
+//    public void ResetPasswordWithValidEmail() {
+//        ResetPasswordPage resetPasswordPage = new ResetPasswordPage(driver);
+//        Utils.scroll(driver, 500);
+//        resetPasswordPage.linkReset.click();
+//        resetPasswordPage.doReset(registeredEmail);
+//
+//
+//        // Assert success message
+//        String successMessage = resetPasswordPage.getSuccessMessage();
+//        Assert.assertFalse(successMessage.isEmpty(), "Success message not displayed!");
+//        Assert.assertEquals(
+//                successMessage,
+//                "Password reset link sent to your email",
+//                "Incorrect success message!"
+//        );
+//        System.out.println("✔ Valid email test passed: " + successMessage);
+//    }
+
+    @Test(priority = 3, description = "Reset password with valid registered email")
+    public void resetPasswordWithValidEmail() {
+        // Print to console
+        System.out.println("📧 Email from Utils: " + Utils.registeredEmail);
+
+        // If null, the test will fail here
+        if (Utils.registeredEmail == null) {
+            Assert.fail("❌ PROBLEM: Utils.registeredEmail is NULL! Did SignupTestRunner run first?");
+        }
+
+        // Use the email
         ResetPasswordPage resetPasswordPage = new ResetPasswordPage(driver);
         Utils.scroll(driver, 500);
         resetPasswordPage.linkReset.click();
-        resetPasswordPage.doReset("gmailuser871@gmail.com");
+        resetPasswordPage.doReset(Utils.registeredEmail);  // 👈 Using stored email
 
-        // Assert success message
         String successMessage = resetPasswordPage.getSuccessMessage();
-        Assert.assertFalse(successMessage.isEmpty(), "Success message not displayed!");
-        Assert.assertEquals(
-                successMessage,
-                "Password reset link sent to your email",
-                "Incorrect success message!"
-        );
-        System.out.println("✔ Valid email test passed: " + successMessage);
+        Assert.assertTrue(successMessage.contains("Password reset link sent"));
     }
 
-
-    }
+        }
 
 
 

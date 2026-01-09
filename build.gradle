@@ -10,18 +10,39 @@ repositories {
 }
 
 dependencies {
+
     // https://mvnrepository.com/artifact/org.seleniumhq.selenium/selenium-java
-    implementation("org.seleniumhq.selenium:selenium-java:4.39.0")
+    implementation("org.seleniumhq.selenium:selenium-java:4.38.0")
     // https://mvnrepository.com/artifact/org.testng/testng
     testImplementation("org.testng:testng:7.11.0")
+    // https://mvnrepository.com/artifact/com.googlecode.json-simple/json-simple
+    implementation("com.googlecode.json-simple:json-simple:1.1.1")
     // https://mvnrepository.com/artifact/com.github.javafaker/javafaker
     implementation("com.github.javafaker:javafaker:1.0.2")
+    // https://mvnrepository.com/artifact/commons-io/commons-io
+    implementation("commons-io:commons-io:2.20.0")
+    // https://mvnrepository.com/artifact/org.apache.commons/commons-configuration2
+    implementation("org.apache.commons:commons-configuration2:2.12.0")
+    // https://mvnrepository.com/artifact/io.qameta.allure/allure-testng
+    implementation("io.qameta.allure:allure-testng:2.30.0")
+    // https://mvnrepository.com/artifact/org.apache.commons/commons-csv
+    implementation("org.apache.commons:commons-csv:1.14.1")
+
+
 }
 
 test {
     useTestNG(){
-        suites "./src/test/resources/suite.xml"
-
+        if(project.hasProperty("email") && project.hasProperty("password")){
+            systemProperties.put("email",project.property("email"))
+            systemProperties.put("password",project.property("password"))
+        }
+        if(project.hasProperty("suite")){
+            systemProperties.put("suite",project.property("suite"))
+            suites "./src/test/resources/"+project.property("suite")
+        }
+        else{
+            suites "./src/test/resources/suiteRegression.xml"
+        }
     }
-
 }

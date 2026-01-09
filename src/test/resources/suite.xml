@@ -10,7 +10,7 @@
     <test name="Admin Login">
 
         <classes>
-            <class name="testrunner.LoginTestRunner">
+            <class name="testrunner.AdminLoginTestRunner">
 
             </class>
 
@@ -28,5 +28,39 @@
         </classes>
 
     </test>
+
+    <test name="User Login">
+
+        <classes>
+            <class name="testrunner.UserLoginTestRunner">
+
+            </class>
+
+        </classes>
+
+    </test>
+
+    <test name="Item Add">
+
+        <classes>
+            <class name="testrunner.ItemTestRunner">
+
+            </class>
+
+        </classes>
+
+    </test>
+
+    <test name="Dashboard Profile Update">
+
+        <classes>
+            <class name="testrunner.DashboardTestRunner">
+
+            </class>
+
+        </classes>
+
+    </test>
+
 
 </suite>

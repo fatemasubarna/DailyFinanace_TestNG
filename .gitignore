@@ -41,3 +41,7 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+# Ignore Gmail page and test runner
+/src/test/java/pages/GmailPage.java
+/src/test/java/testrunner/GmailPageTestRunner.java
