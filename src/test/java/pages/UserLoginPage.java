@@ -7,27 +7,26 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 public class UserLoginPage extends Setup {
-        @FindBy(id="email")
-        WebElement txtEmail;
-        @FindBy(id="password")
-        WebElement txtPassword;
-        @FindBy(css = "[type=submit]")
-        WebElement btnSubmit;
+    @FindBy(id="email")
+    WebElement txtEmail;
+    @FindBy(id="password")
+    WebElement txtPassword;
+    @FindBy(css = "[type=submit]")
+    WebElement btnSubmit;
 
-        public UserLoginPage(WebDriver driver){
-            PageFactory.initElements(driver, this);
+    @FindBy(xpath = "//p[contains(text(),'Invalid email or password')]")
+    public WebElement txtInvalidLoginMessage;
 
-        }
-
-        public void doUserLogin(String email, String password){
-            txtEmail.sendKeys(email);
-            txtPassword.sendKeys(password);
-            btnSubmit.click();
-
-        }
+    public UserLoginPage(WebDriver driver){
+        PageFactory.initElements(driver, this);
 
     }
 
+    public void doUserLogin(String email, String password){
+        txtEmail.sendKeys(email);
+        txtPassword.sendKeys(password);
+        btnSubmit.click();
 
+    }
 
-
+}

@@ -62,5 +62,16 @@
 
     </test>
 
+    <test name="Login With Updated Email">
+
+        <classes>
+            <class name="testrunner.LoginWithUpdatedEmailTestRunner">
+
+            </class>
+
+        </classes>
+
+    </test>
+
 
 </suite>
