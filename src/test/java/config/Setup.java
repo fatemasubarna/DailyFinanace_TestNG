@@ -1,5 +1,4 @@
 package config;
-
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -8,10 +7,11 @@ import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 
 import java.time.Duration;
-import java.util.List;
 
 public class Setup {
- public static WebDriver driver;
+    private static final ThreadLocal<WebDriver> threadDriver = new ThreadLocal<>();
+    private static final ThreadLocal<String> threadDriverName = new ThreadLocal<>();
+    public static WebDriver driver;
 
     @BeforeTest
     public void setup (){
@@ -26,6 +26,7 @@ public class Setup {
     public void assertionEqual(WebElement element, String expectedText) {
         Assert.assertEquals(element.getText(), expectedText);
     }
+
 
 
     @AfterTest

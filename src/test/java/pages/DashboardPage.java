@@ -4,13 +4,12 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
-import utils.Utils;
 
 import java.util.List;
 
 public class DashboardPage {
     // Profile icon button(s) on dashboard
-    @FindBy(css = "[type=button]") // adjust locator if needed
+    @FindBy(css = "[type=button]")
     public List<WebElement> btnUserProfileIcon;
 
     @FindBy(xpath = "//li[text()='Profile']")
@@ -19,16 +18,15 @@ public class DashboardPage {
     @FindBy(xpath = "//button[text()='Edit']")
     public WebElement btnEditProfile;
 
-
     // Email input field in profile
-    @FindBy(name = "email")
+    @FindBy(xpath = "//input[@name='email' and @type='email']")
     public WebElement txtUpdateemail;
 
-    // Save/Update button in profile
-    @FindBy(css = "[type=button]")
-    private WebElement btnUpdate;
+    // Update button in profile
+    @FindBy(xpath = "//button[normalize-space()='Update']")
+    public WebElement btnUpdate;
 
-    //logout button
+    // Logout button
     @FindBy(xpath = "//li[@role='menuitem' and normalize-space(text())='Logout']")
     public WebElement btnLogout;
 
@@ -43,6 +41,9 @@ public class DashboardPage {
         PageFactory.initElements(driver, this);
     }
 
+    public static void adminTableTitleAssertion() {
+    }
+
     // Click on the first user profile icon
     public void clickUserProfileIcon() {
         btnUserProfileIcon.get(0).click();
@@ -54,18 +55,15 @@ public class DashboardPage {
     }
 
     // Get save/update button element
-    public WebElement getSaveProfileButton() {
+    public WebElement getUpdateProfileButton() {
         return btnUpdate;
     }
 
-    // Get success message element
-    public WebElement getUpdateSuccessMessage() {
-        return updateSuccessMessage;
+    // Get save/update button element
+    public void logout() {
+        clickUserProfileIcon();
+        btnLogout.click();
     }
 
-    // Check if profile panel is visible
-    public boolean isProfilePanelVisible() {
-        return txtUpdateemail.isDisplayed();
-    }
 
-}
+    }

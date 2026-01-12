@@ -1,9 +1,10 @@
 package testrunner;
 
 import config.Setup;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
 import org.testng.annotations.Test;
 import pages.DashboardPage;
 import pages.UserLoginPage;
@@ -13,7 +14,7 @@ import java.time.Duration;
 
 public class DashboardTestRunner extends Setup {
     @Test
-    public void updateUserEmailTest() {
+    public void updateUserEmailTest() throws InterruptedException {
         // Initialize page objects
         UserLoginPage userLogin = new UserLoginPage(driver);
         DashboardPage dashboardPage = new DashboardPage(driver);
@@ -36,18 +37,20 @@ public class DashboardTestRunner extends Setup {
         String newEmail = "testuser" + Utils.randomId(1000, 9999) + "@gmail.com";
 
         // Step 5: Update email field
-        dashboardPage.getEmailField().clear();
-        dashboardPage.getEmailField().sendKeys(newEmail);
+        WebElement email = dashboardPage.getEmailField();
+        email.click();
+        email.sendKeys(Keys.chord(Keys.COMMAND, "a"));
+        email.sendKeys(Keys.BACK_SPACE);
+// Now type
+        email.sendKeys(newEmail);
+        email.sendKeys(Keys.TAB);
 
-//        String enteredValue = dashboardPage.getEmailField().getAttribute("value");
-//        System.out.println("Entered email: " + enteredValue);
-//
-//        // Step 6: Click save/update button
-//        dashboardPage.getSaveProfileButton().click();
+       // Step 6: Click save/update button
+        dashboardPage.getUpdateProfileButton().click();
 //
 //
 //        // Update Utils.registeredEmail for future tests
-//        Utils.registeredEmail = newEmail;
+        Utils.updatedEmail = newEmail;
 //
 //        // logout from account
 //        dashboardPage.btnLogout.click();
