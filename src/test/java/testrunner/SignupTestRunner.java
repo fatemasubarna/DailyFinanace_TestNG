@@ -1,6 +1,7 @@
 package testrunner;
 
 import com.github.javafaker.Faker;
+import config.RegisterDataSet;
 import config.Setup;
 import org.testng.Assert;
 import org.testng.annotations.Test;
@@ -29,8 +30,6 @@ public class SignupTestRunner extends Setup {
         Utils.registeredEmail = email;
         Utils.registerPassword = password;
 
-
-
 //        // ASSERT SUCCESS MESSAGE
 //        String actualMessage = signupPage.getSuccessMessage();
 //
@@ -42,6 +41,35 @@ public class SignupTestRunner extends Setup {
 //        System.out.println("✔ Registration Successful for: " + fullname);
 //        System.out.println("✔ Toast Message: " + actualMessage);
        }
+
+    @Test(dataProvider = "RegisterDataSet", dataProviderClass = RegisterDataSet.class)
+    public void userRegistrationFromCSV(String firstName, String lastName, String email,
+                                        String password, String phone, String address,
+                                        String gender, String termsAccepted) {
+        SignupPage signupPage = new SignupPage(driver);
+        Utils.scroll(driver, 500);
+        signupPage.linkRegister.click();
+
+        // Perform signup with CSV data
+        signupPage.csvSignup(firstName, lastName, email, password, phone, address, gender);
+
+        // Store credentials
+        Utils.registeredEmail = email;
+        Utils.registerPassword = password;
+
+//        // Verify success message
+//        String actualMessage = signupPage.getSuccessMessage();
+//        Assert.assertTrue(
+//                actualMessage.contains("registered successfully"),
+//                "✗ Registration failed for: " + email
+//        );
+//
+//        System.out.println("✓ Registration Successful for: " + firstName + " " + lastName);
+//        System.out.println("  Email: " + email);
+//        System.out.println("  Gender: " + gender);
+    }
+
+
     }
 
 

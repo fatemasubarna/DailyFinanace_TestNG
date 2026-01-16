@@ -3,7 +3,7 @@
 <suite name="Dailyfinance Automaton">
     <test name="Admin Login">-->
             <classes>
-                <class name="testrunner.AdminLoginTestRunner">
+                <class name="testrunner.SignupTestRunner">
                 </class>
             </classes>
         </test>

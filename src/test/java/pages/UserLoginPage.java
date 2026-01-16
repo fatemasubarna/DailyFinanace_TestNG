@@ -27,9 +27,6 @@ public class UserLoginPage extends Setup {
     }
 
     public void doUserLogin(String email, String password){
-//        txtEmail.click();
-//        txtEmail.sendKeys(Keys.chord(Keys.COMMAND, "a"));
-//        txtEmail.sendKeys(Keys.BACK_SPACE);
         txtEmail.clear();
         ((JavascriptExecutor) driver).executeScript("arguments[0].dispatchEvent(new Event('input'));", txtEmail);
         txtEmail.sendKeys(email);
@@ -37,9 +34,12 @@ public class UserLoginPage extends Setup {
         txtPassword.sendKeys(Keys.chord(Keys.COMMAND, "a"));
         txtPassword.sendKeys(Keys.BACK_SPACE);
         txtPassword.sendKeys(password);
-
         btnSubmit.click();
 
 
     }
+
+
+
+
 }

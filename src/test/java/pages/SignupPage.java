@@ -51,6 +51,29 @@ public class SignupPage extends Setup {
         btnRegister.click();
     }
 
+    public void csvSignup(String firstname, String lastname, String email,
+                         String password, String phoneNumber, String address, String gender) {
+        txtFirstName.sendKeys(firstname);
+        txtLastname.sendKeys(lastname);
+        txtEmail.sendKeys(email);
+        txtPassword.sendKeys(password);
+        txtPhoneNumber.sendKeys(phoneNumber);
+        txtAdddress.sendKeys(address);
+
+        // Select gender based on parameter
+        if (gender.equalsIgnoreCase("Female")) {
+            rbGender.get(1).click();
+        } else {
+            rbGender.get(0).click();
+        }
+
+        chkTerms.click();
+        btnRegister.click();
+    }
+
+
+
+
 
 //wait and get message
     public String getSuccessMessage() {

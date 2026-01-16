@@ -1,5 +1,6 @@
 package pages;
 
+import config.Setup;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -7,7 +8,11 @@ import org.openqa.selenium.support.PageFactory;
 
 import java.util.List;
 
-public class DashboardPage {
+public class DashboardPage extends Setup {
+    @FindBy(css = "h2")
+    WebElement userDailyCostsLabel;
+    @FindBy(css = "h2")
+    WebElement adminDashboardLabel;
     // Profile icon button(s) on dashboard
     @FindBy(css = "[type=button]")
     public List<WebElement> btnUserProfileIcon;
@@ -41,9 +46,6 @@ public class DashboardPage {
         PageFactory.initElements(driver, this);
     }
 
-    public static void adminTableTitleAssertion() {
-    }
-
     // Click on the first user profile icon
     public void clickUserProfileIcon() {
         btnUserProfileIcon.get(0).click();
@@ -57,6 +59,14 @@ public class DashboardPage {
     // Get save/update button element
     public WebElement getUpdateProfileButton() {
         return btnUpdate;
+    }
+
+    public void userTableTitleAssertion() {
+        assertionEqual(userDailyCostsLabel, "User Daily Costs");
+    }
+
+    public void adminTableTitleAssertion() {
+        assertionEqual(adminDashboardLabel, "Admin Dashboard");
     }
 
     // Get save/update button element

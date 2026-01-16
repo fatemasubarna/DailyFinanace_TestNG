@@ -8,7 +8,7 @@ import org.testng.annotations.BeforeTest;
 
 import java.time.Duration;
 
-public class Setup {
+public class Setup  {
     private static final ThreadLocal<WebDriver> threadDriver = new ThreadLocal<>();
     private static final ThreadLocal<String> threadDriverName = new ThreadLocal<>();
     public static WebDriver driver;

@@ -1,0 +1,4 @@
+firstName,lastName,email,password,phone,address,gender,termsAccepted
+user,onee,useronee@gmail.com,1234,01711111111,Dhaka,Male,true
+user,twoo,usertwoo@gmail.com,1234,01722222222,Dhaka,Male,true
+user,threee,userthreee@gmail.com,1234,01733333333,Dhaka,Female,true
